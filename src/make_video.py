@@ -20,7 +20,6 @@ envs, frames = [], []
 make = drive.make_env
 
 
-# add one more camera behind the car, only for the video
 def make_with_chase(*args, **kwargs):
     env = make(*args, **kwargs)
     env.config["sensors"]["chase"] = (RGBCamera, W, H)
@@ -28,7 +27,6 @@ def make_with_chase(*args, **kwargs):
     return env
 
 
-# called at every step: put both pictures next to each other
 def record(camera_view):
     env = envs[0]
     chase = env.engine.get_sensor("chase").perceive(
@@ -39,12 +37,10 @@ def record(camera_view):
     frames.append(np.hstack([chase, camera_view]))
 
 
-# drive.py now uses our version with the extra camera
 drive.make_env = make_with_chase
 print(drive.run(road, seed, kmh, record, driver, traffic))
 name = "opencv" if driver == "opencv" else "network"
 out = f"out/{name}_{road}_{seed}_{kmh}kmh_traffic{traffic:g}.mp4"
-# send the pictures to ffmpeg, which writes the mp4
 ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{2 * W}x{H}",
                        "-r", "10", "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", out], stdin=subprocess.PIPE)
 for f in frames:
