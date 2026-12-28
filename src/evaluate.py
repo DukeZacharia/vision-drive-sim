@@ -19,6 +19,7 @@ DRIVERS = {"opencv": "opencv", "network": "model.pt"}
 KMH = 40
 
 
+# one drive with one driver
 def one(job):
     name, traffic, road, seed = job
     return dict(driver=name, traffic=traffic, road=road, **run(road, seed, KMH, driver=DRIVERS.get(name, name), traffic=traffic))
@@ -30,9 +31,11 @@ if __name__ == "__main__":
     if len(sys.argv) > 2:
         names = [sys.argv[2]]
         out += "_" + Path(sys.argv[2]).stem
+    # every driver on every road, once empty and once with traffic
     jobs = [(name, traffic, ROADS[i % len(ROADS)], seed) for name in names for traffic in (0.0, 0.2) for i, seed in enumerate(SEEDS[which])]
     with get_context("spawn").Pool(3, maxtasksperchild=1) as pool:
         rows = pool.map(one, jobs, chunksize=1)
+    # one row per drive, then a summary per driver
     df = pd.DataFrame(rows)
     df.to_csv(f"results/{out}.csv", index=False)
     by = ["driver", "traffic"]
