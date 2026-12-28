@@ -1,7 +1,7 @@
 """Train the network on the recorded drives.
 
-python train.py model.pt 12              from scratch
-python train.py model.pt 12 old.pt       starting from an earlier version
+python src/train.py model.pt 12              from scratch
+python src/train.py model.pt 12 old.pt       starting from an earlier version
 """
 import sys
 import time

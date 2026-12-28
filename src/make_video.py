@@ -1,7 +1,7 @@
 """Record a drive: the car from behind on the left, what its camera sees on the right.
 
-python make_video.py SCS 5 40                   OpenCV driver, empty road
-python make_video.py SCS 5 40 model.pt 0.2      trained network, with traffic
+python src/make_video.py SCS 5 40                   OpenCV driver, empty road
+python src/make_video.py SCS 5 40 model.pt 0.2      trained network, with traffic
 """
 import subprocess
 import sys
