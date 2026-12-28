@@ -1,0 +1,181 @@
+version,road,rep,seed,end,finished,metres,kmh,mean_cm,worst_cm,out_of_lane_pct,lost_pct
+one camera,SCS,1,2000,finished,True,257,24.7,2.9,28,0.0,0.0
+one camera,SCCS,1,2001,finished,True,535,20.5,6.7,16,0.0,0.0
+one camera,CSC,1,2002,finished,True,536,24.5,5.9,14,0.0,0.0
+one camera,SCSCS,1,2003,finished,True,552,17.1,6.5,18,0.0,0.0
+one camera,CCCS,1,2004,finished,True,576,17.8,6.3,17,0.0,0.0
+one camera,SCS,1,2005,finished,True,305,23.0,4.7,12,0.0,0.0
+one camera,SCCS,1,2006,finished,True,496,23.3,4.4,14,0.0,0.0
+one camera,CSC,1,2007,finished,True,446,24.9,7.3,19,0.0,0.0
+one camera,SCSCS,1,2008,finished,True,387,19.1,3.2,19,0.0,0.0
+one camera,CCCS,1,2009,finished,True,556,19.2,6.2,23,0.0,0.0
+one camera,SCS,1,2010,finished,True,383,29.3,5.3,14,0.0,0.0
+one camera,SCCS,1,2011,finished,True,580,20.5,5.2,16,0.0,0.0
+one camera,CSC,1,2012,finished,True,313,22.2,6.2,30,0.0,0.0
+one camera,SCSCS,1,2013,finished,True,412,20.7,4.3,17,0.0,0.0
+one camera,CCCS,1,2014,finished,True,462,19.2,5.4,19,0.0,0.0
+one camera,SCS,1,2015,finished,True,389,23.6,6.3,14,0.0,0.0
+one camera,SCCS,1,2016,finished,True,285,21.6,6.3,22,0.0,0.0
+one camera,CSC,1,2017,finished,True,407,23.9,5.2,20,0.0,0.0
+one camera,SCSCS,1,2018,finished,True,547,18.8,4.9,13,0.0,0.0
+one camera,CCCS,1,2019,finished,True,359,20.3,7.0,27,0.0,0.0
+one camera,SCS,1,2020,finished,True,226,25.9,3.5,23,0.0,0.0
+one camera,SCCS,1,2021,finished,True,462,19.2,6.5,18,0.0,0.0
+one camera,CSC,1,2022,crashed,False,287,25.6,5.8,13,0.0,0.0
+one camera,SCSCS,1,2023,finished,True,509,19.9,5.0,34,0.0,0.0
+one camera,CCCS,1,2024,finished,True,530,16.0,7.1,16,0.0,0.0
+one camera,SCS,1,2025,finished,True,290,25.2,3.1,12,0.0,0.0
+one camera,SCCS,1,2026,crashed,False,328,24.5,4.5,13,0.0,0.0
+one camera,CSC,1,2027,finished,True,298,26.8,7.7,26,0.0,0.0
+one camera,SCSCS,1,2028,finished,True,472,22.0,4.5,15,0.0,0.0
+one camera,CCCS,1,2029,finished,True,418,15.7,7.5,23,0.0,0.0
+one camera,SCS,2,2000,finished,True,257,24.8,2.6,20,0.0,0.0
+one camera,SCCS,2,2001,finished,True,535,20.5,6.8,16,0.0,0.0
+one camera,CSC,2,2002,finished,True,536,24.5,6.0,14,0.0,0.0
+one camera,SCSCS,2,2003,crashed,False,326,21.4,4.8,13,0.0,0.0
+one camera,CCCS,2,2004,finished,True,576,16.4,6.9,16,0.0,0.0
+one camera,SCS,2,2005,finished,True,306,23.1,4.5,12,0.0,0.0
+one camera,SCCS,2,2006,finished,True,497,23.3,4.5,18,0.0,0.0
+one camera,CSC,2,2007,finished,True,447,25.0,7.5,19,0.0,0.0
+one camera,SCSCS,2,2008,finished,True,386,19.1,3.2,18,0.0,0.0
+one camera,CCCS,2,2009,crashed,False,376,22.3,5.0,23,0.0,0.0
+one camera,SCS,2,2010,finished,True,383,29.2,5.4,13,0.0,0.0
+one camera,SCCS,2,2011,finished,True,581,20.5,5.3,17,0.0,0.0
+one camera,CSC,2,2012,finished,True,313,22.2,6.2,30,0.0,0.0
+one camera,SCSCS,2,2013,finished,True,413,20.8,4.4,20,0.0,0.0
+one camera,CCCS,2,2014,finished,True,462,19.4,5.1,17,0.0,0.0
+one camera,SCS,2,2015,finished,True,389,23.6,6.4,14,0.0,0.0
+one camera,SCCS,2,2016,finished,True,285,21.7,5.8,24,0.0,0.0
+one camera,CSC,2,2017,finished,True,407,23.9,5.2,19,0.0,0.0
+one camera,SCSCS,2,2018,finished,True,547,18.7,5.1,15,0.0,0.0
+one camera,CCCS,2,2019,finished,True,359,19.8,5.5,27,0.0,0.0
+one camera,SCS,2,2020,finished,True,226,25.9,3.6,23,0.0,0.0
+one camera,SCCS,2,2021,finished,True,462,19.2,6.5,18,0.0,0.0
+one camera,CSC,2,2022,crashed,False,287,25.6,5.8,12,0.0,0.0
+one camera,SCSCS,2,2023,finished,True,509,19.9,5.0,31,0.0,0.0
+one camera,CCCS,2,2024,finished,True,530,16.5,6.2,14,0.0,0.0
+one camera,SCS,2,2025,finished,True,290,25.2,3.1,13,0.0,0.0
+one camera,SCCS,2,2026,out of time,False,360,8.6,8.9,16,0.0,0.0
+one camera,CSC,2,2027,finished,True,297,24.5,5.7,39,0.0,0.0
+one camera,SCSCS,2,2028,finished,True,472,18.1,5.9,18,0.0,0.0
+one camera,CCCS,2,2029,finished,True,418,15.7,7.5,22,0.0,0.0
+two cameras,SCS,1,2000,finished,True,257,24.1,3.5,17,0.0,0.0
+two cameras,SCCS,1,2001,finished,True,535,20.5,6.9,19,0.0,0.0
+two cameras,CSC,1,2002,finished,True,536,24.5,4.7,12,0.0,0.0
+two cameras,SCSCS,1,2003,crashed,False,326,21.4,5.5,12,0.0,0.0
+two cameras,CCCS,1,2004,finished,True,576,15.3,6.8,23,0.0,0.0
+two cameras,SCS,1,2005,finished,True,305,23.1,3.8,11,0.0,0.0
+two cameras,SCCS,1,2006,crashed,False,202,27.3,4.5,29,0.0,0.0
+two cameras,CSC,1,2007,finished,True,447,24.6,4.5,15,0.0,0.0
+two cameras,SCSCS,1,2008,crashed,False,174,24.4,3.2,12,0.0,0.0
+two cameras,CCCS,1,2009,finished,True,557,18.2,5.1,21,0.0,0.0
+two cameras,SCS,1,2010,finished,True,383,29.3,4.5,18,0.0,0.0
+two cameras,SCCS,1,2011,finished,True,581,20.5,4.8,15,0.0,0.0
+two cameras,CSC,1,2012,finished,True,313,23.8,6.3,30,0.0,0.0
+two cameras,SCSCS,1,2013,finished,True,412,21.4,7.1,30,0.0,0.0
+two cameras,CCCS,1,2014,finished,True,462,18.7,6.1,20,0.0,0.0
+two cameras,SCS,1,2015,finished,True,389,23.6,5.1,15,0.0,0.0
+two cameras,SCCS,1,2016,finished,True,285,21.5,6.9,25,0.0,0.0
+two cameras,CSC,1,2017,finished,True,407,24.0,5.6,16,0.0,0.0
+two cameras,SCSCS,1,2018,finished,True,547,15.6,6.0,18,0.0,0.0
+two cameras,CCCS,1,2019,finished,True,359,20.6,9.8,32,0.0,0.0
+two cameras,SCS,1,2020,finished,True,226,26.1,3.6,19,0.0,0.0
+two cameras,SCCS,1,2021,finished,True,461,21.9,7.0,17,0.0,0.0
+two cameras,CSC,1,2022,finished,True,520,25.2,3.8,13,0.0,0.0
+two cameras,SCSCS,1,2023,finished,True,509,20.0,6.0,20,0.0,0.0
+two cameras,CCCS,1,2024,finished,True,530,17.9,6.3,17,0.0,0.0
+two cameras,SCS,1,2025,finished,True,291,25.1,3.7,12,0.0,0.0
+two cameras,SCCS,1,2026,out of time,False,360,8.6,11.5,20,0.0,0.0
+two cameras,CSC,1,2027,finished,True,297,26.0,6.9,31,0.0,0.0
+two cameras,SCSCS,1,2028,finished,True,471,21.1,4.9,15,0.0,0.0
+two cameras,CCCS,1,2029,crashed,False,284,17.1,8.2,18,0.0,0.0
+two cameras,SCS,2,2000,finished,True,257,25.0,3.9,20,0.0,0.0
+two cameras,SCCS,2,2001,finished,True,535,20.8,7.1,21,0.0,0.0
+two cameras,CSC,2,2002,finished,True,536,24.5,4.7,13,0.0,0.0
+two cameras,SCSCS,2,2003,finished,True,551,19.3,5.5,14,0.0,0.0
+two cameras,CCCS,2,2004,finished,True,576,15.3,7.1,24,0.0,0.0
+two cameras,SCS,2,2005,finished,True,305,23.1,3.7,10,0.0,0.0
+two cameras,SCCS,2,2006,crashed,False,201,28.9,4.1,16,0.0,0.0
+two cameras,CSC,2,2007,finished,True,447,24.5,4.5,15,0.0,0.0
+two cameras,SCSCS,2,2008,crashed,False,270,19.2,5.6,14,0.0,0.0
+two cameras,CCCS,2,2009,finished,True,556,20.8,4.3,17,0.0,0.0
+two cameras,SCS,2,2010,finished,True,383,29.3,4.5,18,0.0,0.0
+two cameras,SCCS,2,2011,finished,True,580,20.5,5.1,16,0.0,0.0
+two cameras,CSC,2,2012,finished,True,313,23.8,6.6,29,0.0,0.0
+two cameras,SCSCS,2,2013,finished,True,412,21.4,7.0,28,0.0,0.0
+two cameras,CCCS,2,2014,finished,True,462,18.5,6.2,20,0.0,0.0
+two cameras,SCS,2,2015,finished,True,389,23.6,5.1,15,0.0,0.0
+two cameras,SCCS,2,2016,finished,True,285,21.5,7.1,27,0.0,0.0
+two cameras,CSC,2,2017,finished,True,406,24.0,5.6,15,0.0,0.0
+two cameras,SCSCS,2,2018,crashed,False,208,16.7,7.0,19,0.0,0.0
+two cameras,CCCS,2,2019,finished,True,358,20.6,10.2,35,0.0,0.0
+two cameras,SCS,2,2020,finished,True,226,26.0,3.9,25,0.0,0.0
+two cameras,SCCS,2,2021,finished,True,462,21.9,7.2,15,0.0,0.0
+two cameras,CSC,2,2022,finished,True,521,24.0,3.8,12,0.0,0.0
+two cameras,SCSCS,2,2023,finished,True,509,19.2,5.3,17,0.0,0.0
+two cameras,CCCS,2,2024,finished,True,530,18.2,6.1,17,0.0,0.0
+two cameras,SCS,2,2025,finished,True,291,25.1,3.8,15,0.0,0.0
+two cameras,SCCS,2,2026,out of time,False,360,8.6,11.4,21,0.0,0.0
+two cameras,CSC,2,2027,finished,True,298,27.1,5.3,29,0.0,0.0
+two cameras,SCSCS,2,2028,finished,True,472,19.2,4.9,19,0.0,0.0
+two cameras,CCCS,2,2029,crashed,False,284,17.0,8.3,19,0.0,0.0
+"two cameras, careful teacher",SCS,1,2000,finished,True,257,24.7,4.3,19,0.0,0.0
+"two cameras, careful teacher",SCCS,1,2001,finished,True,535,20.4,6.8,15,0.0,0.0
+"two cameras, careful teacher",CSC,1,2002,finished,True,536,19.2,5.7,14,0.0,0.0
+"two cameras, careful teacher",SCSCS,1,2003,finished,True,551,17.4,7.6,20,0.0,0.0
+"two cameras, careful teacher",CCCS,1,2004,finished,True,576,15.2,5.3,16,0.0,0.0
+"two cameras, careful teacher",SCS,1,2005,finished,True,306,23.1,3.9,16,0.0,0.0
+"two cameras, careful teacher",SCCS,1,2006,finished,True,496,20.6,5.8,15,0.0,0.0
+"two cameras, careful teacher",CSC,1,2007,finished,True,446,20.5,6.1,15,0.0,0.0
+"two cameras, careful teacher",SCSCS,1,2008,finished,True,386,16.2,8.4,28,0.0,0.0
+"two cameras, careful teacher",CCCS,1,2009,finished,True,556,17.3,5.4,15,0.0,0.0
+"two cameras, careful teacher",SCS,1,2010,finished,True,382,29.0,4.6,15,0.0,0.0
+"two cameras, careful teacher",SCCS,1,2011,finished,True,581,18.6,7.0,17,0.0,0.0
+"two cameras, careful teacher",CSC,1,2012,finished,True,313,21.1,5.8,18,0.0,0.0
+"two cameras, careful teacher",SCSCS,1,2013,finished,True,412,20.0,8.1,26,0.0,0.0
+"two cameras, careful teacher",CCCS,1,2014,finished,True,462,17.4,7.1,18,0.0,0.0
+"two cameras, careful teacher",SCS,1,2015,finished,True,389,22.8,4.6,15,0.0,0.0
+"two cameras, careful teacher",SCCS,1,2016,finished,True,286,19.7,9.2,23,0.0,0.0
+"two cameras, careful teacher",CSC,1,2017,finished,True,406,23.5,5.7,27,0.0,0.0
+"two cameras, careful teacher",SCSCS,1,2018,finished,True,547,15.3,7.8,20,0.0,0.0
+"two cameras, careful teacher",CCCS,1,2019,finished,True,359,18.4,5.3,33,0.0,0.0
+"two cameras, careful teacher",SCS,1,2020,finished,True,226,25.9,4.5,22,0.0,0.0
+"two cameras, careful teacher",SCCS,1,2021,finished,True,461,20.1,8.2,20,0.0,0.0
+"two cameras, careful teacher",CSC,1,2022,finished,True,520,21.5,6.9,15,0.0,0.0
+"two cameras, careful teacher",SCSCS,1,2023,finished,True,508,19.0,5.9,15,0.0,0.0
+"two cameras, careful teacher",CCCS,1,2024,finished,True,529,16.6,5.7,17,0.0,0.0
+"two cameras, careful teacher",SCS,1,2025,finished,True,291,23.5,3.1,18,0.0,0.0
+"two cameras, careful teacher",SCCS,1,2026,out of time,False,361,8.7,6.8,20,0.0,0.0
+"two cameras, careful teacher",CSC,1,2027,finished,True,297,23.6,5.9,35,0.0,0.0
+"two cameras, careful teacher",SCSCS,1,2028,finished,True,472,19.5,4.9,16,0.0,0.0
+"two cameras, careful teacher",CCCS,1,2029,finished,True,417,15.7,7.1,25,0.0,0.0
+"two cameras, careful teacher",SCS,2,2000,finished,True,257,24.8,4.3,19,0.0,0.0
+"two cameras, careful teacher",SCCS,2,2001,finished,True,535,20.8,6.6,16,0.0,0.0
+"two cameras, careful teacher",CSC,2,2002,finished,True,536,19.2,5.7,15,0.0,0.0
+"two cameras, careful teacher",SCSCS,2,2003,finished,True,551,17.7,7.6,20,0.0,0.0
+"two cameras, careful teacher",CCCS,2,2004,finished,True,577,15.9,5.7,17,0.0,0.0
+"two cameras, careful teacher",SCS,2,2005,finished,True,306,23.1,3.9,16,0.0,0.0
+"two cameras, careful teacher",SCCS,2,2006,finished,True,496,20.6,5.8,16,0.0,0.0
+"two cameras, careful teacher",CSC,2,2007,finished,True,447,20.5,6.2,15,0.0,0.0
+"two cameras, careful teacher",SCSCS,2,2008,finished,True,386,16.2,8.4,29,0.0,0.0
+"two cameras, careful teacher",CCCS,2,2009,finished,True,556,18.7,4.6,18,0.0,0.0
+"two cameras, careful teacher",SCS,2,2010,finished,True,382,29.0,4.6,15,0.0,0.0
+"two cameras, careful teacher",SCCS,2,2011,finished,True,581,19.6,6.0,17,0.0,0.0
+"two cameras, careful teacher",CSC,2,2012,finished,True,312,21.2,5.4,17,0.0,0.0
+"two cameras, careful teacher",SCSCS,2,2013,finished,True,412,20.0,8.3,30,0.0,0.0
+"two cameras, careful teacher",CCCS,2,2014,finished,True,463,18.0,6.2,18,0.0,0.0
+"two cameras, careful teacher",SCS,2,2015,finished,True,388,23.0,5.3,15,0.0,0.0
+"two cameras, careful teacher",SCCS,2,2016,finished,True,285,19.8,9.3,26,0.0,0.0
+"two cameras, careful teacher",CSC,2,2017,finished,True,406,23.4,5.7,27,0.0,0.0
+"two cameras, careful teacher",SCSCS,2,2018,finished,True,547,15.3,7.4,15,0.0,0.0
+"two cameras, careful teacher",CCCS,2,2019,finished,True,359,18.4,5.4,33,0.0,0.0
+"two cameras, careful teacher",SCS,2,2020,finished,True,226,25.9,4.8,28,0.0,0.0
+"two cameras, careful teacher",SCCS,2,2021,finished,True,461,19.8,8.9,21,0.0,0.0
+"two cameras, careful teacher",CSC,2,2022,finished,True,520,21.5,6.9,18,0.0,0.0
+"two cameras, careful teacher",SCSCS,2,2023,finished,True,508,19.0,6.0,16,0.0,0.0
+"two cameras, careful teacher",CCCS,2,2024,finished,True,529,16.2,5.3,15,0.0,0.0
+"two cameras, careful teacher",SCS,2,2025,finished,True,291,23.5,3.1,18,0.0,0.0
+"two cameras, careful teacher",SCCS,2,2026,out of time,False,350,8.4,12.5,19,0.0,0.0
+"two cameras, careful teacher",CSC,2,2027,finished,True,297,23.7,5.7,27,0.0,0.0
+"two cameras, careful teacher",SCSCS,2,2028,finished,True,472,18.4,6.8,21,0.0,0.0
+"two cameras, careful teacher",CCCS,2,2029,finished,True,417,15.7,7.1,25,0.0,0.0

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.DS_Store
+out/
+*.pt
+!/model.pt
+*.onnx
+data/
+data_old/
+data_v2/
+data_v3/
