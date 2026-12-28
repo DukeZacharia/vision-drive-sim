@@ -1,8 +1,8 @@
 """Drive many random roads and write the scores.
 
-python evaluate.py tune               roads used while building this
-python evaluate.py test               roads kept aside for the final score
-python evaluate.py tune other.pt      try another network
+python src/evaluate.py tune               roads used while building this
+python src/evaluate.py test               roads kept aside for the final score
+python src/evaluate.py tune other.pt      try another network
 """
 import sys
 from multiprocessing import get_context

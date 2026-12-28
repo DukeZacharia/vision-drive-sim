@@ -55,7 +55,7 @@ The new teacher hangs back, and the network learned that too.
 - It stays in one lane. No overtaking, junctions, traffic lights or pedestrians.
 - It is slow in traffic, about half the limit. Three drives ran out of time, and one of those only got 149 m.
 - No crashes in 50 traffic drives doesn't mean it can't crash. The real rate could still be up to about 6%.
-- Traffic is not exactly the same each time, so your numbers will differ a little.
+- The simulator does not repeat a drive exactly, above all with traffic, so your numbers will differ a little.
 
 ## Run it
 
@@ -64,21 +64,31 @@ Python 3.12. The videos also need ffmpeg. I only ran this on a Mac (M1 Pro).
 ```
 pip install -r requirements.txt
 mkdir -p out
-python make_video.py SCS 3000 40 model.pt 0.2    # network, with traffic
-python make_video.py SCS 3000 40                 # OpenCV, empty road
-python evaluate.py test                          # the results table, about 35 minutes
+python src/make_video.py SCS 3000 40 model.pt 0.2    # network, with traffic
+python src/make_video.py SCS 3000 40                 # OpenCV, empty road
+python src/evaluate.py test                          # the results table, about 35 minutes
 ```
 
 The trained network is included as `model.pt`. `learn.sh` does all the recording and training again. It takes several hours, expects the packages in `.venv`, and skips `model.pt` if it is already there.
 
-| File | What it does |
-|---|---|
-| `lane.py` | finds the lane with OpenCV |
-| `drive.py` | cameras, steering, scoring |
-| `model.py` | the network |
-| `teacher.py` | the teacher, used only for training |
-| `collect.py`, `train.py`, `learn.sh` | recording and training |
-| `evaluate.py`, `make_video.py` | scores and videos |
+## What is where
+
+```
+src/
+  lane.py         finds the lane with OpenCV
+  drive.py        the car, its cameras, steering and scoring
+  draw.py         draws the lane, the planned path and the pedals
+  model.py        the network
+  teacher.py      the driver the network learns from, only used for training
+  collect.py      records drives for training
+  train.py        trains the network
+  evaluate.py     the results table
+  make_video.py   records a video
+learn.sh          the full recording and training, start to finish
+model.pt          the trained network
+results/          every scored drive
+media/            GIF and video
+```
 
 ## Built with
 

@@ -4,8 +4,8 @@ The teacher (teacher.py) sees the exact road and traffic. The student only gets
 the images. While recording we push the car off its line now and then, so the data also
 shows how to recover.
 
-python collect.py 0 120               the teacher drives roads 0-119
-python collect.py 200 60 model.pt     the student drives, the teacher only corrects
+python src/collect.py 0 120               the teacher drives roads 0-119
+python src/collect.py 200 60 model.pt     the student drives, the teacher only corrects
 """
 import sys
 import time
