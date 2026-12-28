@@ -10,10 +10,8 @@ CAR_WIDTH = 1.852
 def draw(img, finder, text):
     out = img.copy()
     y = np.linspace(NEAR + 0.5, FAR, 25)
-    # lane centre at 25 distances, then both edges half a lane to each side
     mid = finder.centre(y)
     edges = [np.stack(to_pixel(mid + s * LANE_WIDTH / 2, y), 1) for s in (-1, 1)]
-    # colour the lane green, see-through
     fill = out.copy()
     cv2.fillPoly(fill, [np.vstack([edges[0], edges[1][::-1]]).astype(np.int32)], (90, 200, 60))
     out = cv2.addWeighted(fill, 0.35, out, 0.65, 0)
@@ -30,7 +28,6 @@ def draw_path(img, path, steer, gas, text):
     # the path starts at the middle of the car, the camera sits 0.8 m in front of it
     pts = np.vstack([[0, 0], path]) - [0, 0.8]
     y = np.linspace(NEAR, max(NEAR + 0.1, pts[-1, 1]), 25)
-    # draw a smooth strip through the planned points
     order = np.argsort(pts[:, 1])
     x = np.interp(y, pts[order, 1], pts[order, 0])
     if pts[-1, 1] > NEAR + 1:
@@ -40,7 +37,6 @@ def draw_path(img, path, steer, gas, text):
         out = cv2.addWeighted(fill, 0.5, out, 0.5, 0)
     cv2.rectangle(out, (0, 0), (W, 26), (30, 30, 30), -1)
     cv2.putText(out, text, (8, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1, cv2.LINE_AA)
-    # the two bars at the bottom left: steering and gas or brake
     for name, value, top, colour in (("steer", -steer * 3, 306, (230, 140, 40)),
                                      ("gas" if gas >= 0 else "brake", gas, 330, (60, 200, 60) if gas >= 0 else (50, 50, 230))):
         cv2.rectangle(out, (8, top), (210, top + 20), (30, 30, 30), -1)

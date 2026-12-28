@@ -30,7 +30,6 @@ def record(job):
     if (OUT / f"{seed}.npz").exists():    # already recorded, so a stopped run can carry on
         return 0, False, False
     rng = np.random.default_rng(seed)
-    # a mix of empty roads, light traffic and heavy traffic
     env = make_env(ROADS[n % len(ROADS)], seed, traffic=float(rng.choice([0, 0.1, 0.2, 0.2, 0.3])), steps=600)
     try:
         obs, _ = env.reset()
@@ -45,16 +44,12 @@ def record(job):
             img = np.asarray(obs["image"])[..., -1]
             side = look_right(env)
             car = env.agent
-            # what the teacher would do right now, this is the answer the network learns
             steer, gas = teacher.act()
-            # save the image as JPEG to keep the files small
             images.append(cv2.imencode(".jpg", shrink(img, side), [cv2.IMWRITE_JPEG_QUALITY, 92])[1])
             near += [(len(rows), *n) for n in teacher.near]    # lets us work out new answers later without driving again
             rows.append((car.speed_km_h, limit, steer, gas, *car.position, car.heading_theta))
-            # with a student, the student drives and the teacher's answer is only written down
             if student:
                 steer, gas, _ = student.act(img, side, car.speed_km_h, limit)
-            # no student: sometimes push the wheel for a moment, so we also record how to recover
             elif left == 0 and rng.random() < 0.03:
                 push, left = rng.uniform(-0.12, 0.12), int(rng.integers(3, 9))
             if left:
@@ -77,7 +72,6 @@ if __name__ == "__main__":
     first, count = int(sys.argv[1]), int(sys.argv[2])
     weights = sys.argv[3] if len(sys.argv) > 3 else None
     t = time.time()
-    # three simulators at the same time
     with get_context("spawn").Pool(3, maxtasksperchild=1) as pool:
         got = pool.map(record, [(n, weights) for n in range(first, first + count)], chunksize=1)
     print(f"{sum(g[0] for g in got)} images from {len(got)} roads in {time.time() - t:.0f} s,",
