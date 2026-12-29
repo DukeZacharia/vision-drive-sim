@@ -62,33 +62,13 @@ The names in the video ("car", "truck") come from YOLOX, a ready-made network th
 
 Ten times a second the car looks, decides and acts. The three drivers share the same loop and only differ in how they decide.
 
-```mermaid
-flowchart TB
-    PAIR["Two front cameras<br/>side by side"] --> DEPTH["stereo.py<br/>how far is everything?"]
-    FRONT["Front camera"] --> LANE["lane.py<br/>where is the lane?"]
-    FRONT --> NET["model.py<br/>neural network"]
-    SIDE["Right-side camera"] --> NET
-    DEPTH -->|"ignore the cars"| LANE
-    DEPTH --> OBST["obstacles.py<br/>what is in the way?"]
-    LANE --> OBST
-    OBST --> GAS["gas and brake"]
-    LANE --> STEER["steering"]
-    NET --> BOTH["steering, gas and brake"]
-```
+![The stereo driver and the network driver](media/architecture.svg)
 
-Left: the stereo driver. Right: the network driver. The OpenCV driver is the same as the stereo driver without `stereo.py` and `obstacles.py`.
-YOLO is not in the drawing because it only labels the video.
+The OpenCV driver is the same as the stereo driver without `stereo.py` and `obstacles.py`.
 
 How the network is trained:
 
-```mermaid
-flowchart LR
-    T["Teacher drives<br/>150 roads"] --> D["Images and<br/>the teacher's answers"]
-    D --> N["Train the network"]
-    N --> S["The network drives<br/>80 roads"]
-    S --> C["The teacher writes down<br/>what it would have done"]
-    C -->|"three times"| D
-```
+![How the network is trained](media/training.svg)
 
 ## How it grew
 
@@ -152,29 +132,6 @@ python src/evaluate.py stereo                        # the results table, about 
 For the YOLO labels, put [yolox_s.onnx](https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx) (36 MB) in a folder called `models`. Without it the video has no labels.
 
 The trained network is included as `model.pt`. `learn.sh` does all the recording and training again. It takes several hours, expects the packages in `.venv`, and skips `model.pt` if it is already there.
-
-## What is where
-
-```
-src/
-  lane.py         finds the lane with OpenCV
-  drive.py        the car, its cameras, steering and scoring
-  stereo.py       distance from two cameras
-  obstacles.py    finds what is in the way and picks a safe speed
-  detect.py       names the cars with YOLOX
-  draw.py         draws the lane, the boxes, the planned path and the view from above
-  model.py        the network
-  teacher.py      the driver the network learns from, only used for training
-  collect.py      records drives for training
-  train.py        trains the network
-  evaluate.py     the results table
-  check_depth.py  how exact the stereo distance is
-  make_video.py   records a video
-learn.sh          the full recording and training, start to finish
-model.pt          the trained network
-results/          every scored drive
-media/            GIF and video
-```
 
 ## Built with
 

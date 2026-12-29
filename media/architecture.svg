@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6e7781"/></marker></defs>
+<rect width="900" height="480" rx="10" fill="#f6f8fa"/>
+<path d="M150 116V178" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M410 116V178" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M500 116V148H700V178" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M790 116V178" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M260 210H338" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M150 240V298" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M400 240V330H262" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M500 240V408" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M150 360V408" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M750 240V408" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="40" y="60" width="220" height="56" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+<text x="150.0" y="84.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Two front cameras</text>
+<text x="150.0" y="105.0" text-anchor="middle" font-size="14" fill="#57606a">side by side</text>
+<rect x="340" y="60" width="220" height="56" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+<text x="450.0" y="93.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Front camera</text>
+<rect x="640" y="60" width="220" height="56" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+<text x="750.0" y="93.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Right-side camera</text>
+<rect x="40" y="180" width="220" height="60" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="150.0" y="206.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">stereo.py</text>
+<text x="150.0" y="227.0" text-anchor="middle" font-size="14" fill="#57606a">how far is everything?</text>
+<rect x="340" y="180" width="220" height="60" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="450.0" y="206.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">lane.py</text>
+<text x="450.0" y="227.0" text-anchor="middle" font-size="14" fill="#57606a">where is the lane?</text>
+<rect x="640" y="180" width="220" height="60" rx="8" fill="#fbefff" stroke="#c297ff" stroke-width="1.5"/>
+<text x="750.0" y="206.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">model.py</text>
+<text x="750.0" y="227.0" text-anchor="middle" font-size="14" fill="#57606a">neural network</text>
+<rect x="40" y="300" width="220" height="60" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="150.0" y="326.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">obstacles.py</text>
+<text x="150.0" y="347.0" text-anchor="middle" font-size="14" fill="#57606a">what is in the way?</text>
+<rect x="40" y="410" width="220" height="44" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.5"/>
+<text x="150.0" y="437.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Gas and brake</text>
+<rect x="340" y="410" width="220" height="44" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.5"/>
+<text x="450.0" y="437.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Steering</text>
+<rect x="640" y="410" width="220" height="44" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.5"/>
+<text x="750.0" y="437.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Steering, gas and brake</text>
+<text x="300" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#24292f">Stereo driver</text>
+<text x="750" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#24292f">Network driver</text>
+<text x="299" y="200" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">hide cars</text>
+</svg>

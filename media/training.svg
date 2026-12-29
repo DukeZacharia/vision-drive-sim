@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 900 180" width="900" height="180" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6e7781"/></marker></defs>
+<rect y="50" width="900" height="180" rx="10" fill="#f6f8fa"/>
+<path d="M170 115H198" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M350 115H378" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M530 115H558" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M710 115H738" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M810 145V195H275V147" fill="none" stroke="#6e7781" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="20" y="85" width="150" height="60" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="95.0" y="111.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Teacher drives</text>
+<text x="95.0" y="132.0" text-anchor="middle" font-size="14" fill="#57606a">150 roads</text>
+<rect x="200" y="85" width="150" height="60" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+<text x="275.0" y="111.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Images</text>
+<text x="275.0" y="132.0" text-anchor="middle" font-size="14" fill="#57606a">+ teacher's answers</text>
+<rect x="380" y="85" width="150" height="60" rx="8" fill="#fbefff" stroke="#c297ff" stroke-width="1.5"/>
+<text x="455.0" y="111.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Train</text>
+<text x="455.0" y="132.0" text-anchor="middle" font-size="14" fill="#57606a">the network</text>
+<rect x="560" y="85" width="150" height="60" rx="8" fill="#fbefff" stroke="#c297ff" stroke-width="1.5"/>
+<text x="635.0" y="111.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Network drives</text>
+<text x="635.0" y="132.0" text-anchor="middle" font-size="14" fill="#57606a">80 roads</text>
+<rect x="740" y="85" width="140" height="60" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="810.0" y="111.0" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">Teacher</text>
+<text x="810.0" y="132.0" text-anchor="middle" font-size="14" fill="#57606a">corrects it</text>
+<text x="542" y="187" text-anchor="middle" font-size="14" font-weight="400" fill="#57606a">three times</text>
+</svg>
