@@ -1,7 +1,8 @@
 """Drive many random roads and write the scores.
 
 python src/evaluate.py tune               roads used while building this
-python src/evaluate.py test               roads kept aside for the final score
+python src/evaluate.py test               roads kept aside for the final score of the first version
+python src/evaluate.py stereo             new roads kept aside for the version with stereo
 python src/evaluate.py tune other.pt      try another network
 """
 import sys
@@ -13,9 +14,9 @@ import pandas as pd
 from drive import run
 
 ROADS = ["SCS", "SCCS", "CSC", "SCSCS", "CCCS"]
-SEEDS = {"tune": range(2000, 2030), "test": range(3000, 3050)}
+SEEDS = {"tune": range(2000, 2030), "test": range(3000, 3050), "stereo": range(4000, 4050)}
 
-DRIVERS = {"opencv": "opencv", "network": "model.pt"}
+DRIVERS = {"opencv": "opencv", "stereo": "stereo", "network": "model.pt"}
 KMH = 40
 
 
