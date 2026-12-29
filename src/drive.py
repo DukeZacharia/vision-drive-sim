@@ -97,7 +97,8 @@ def run(road, seed, kmh=30, on_frame=None, driver="opencv", traffic=0.0):
             metres += car.speed_km_h / 3.6 * 0.1
             if on_frame:
                 text = f"{car.speed_km_h:3.0f} km/h   {abs(off[-1]) * 100:3.0f} cm from lane centre"
-                on_frame(draw_path(img, path, steer, gas, text) if student else draw(img, finder, text))
+                seen = dict(depth=depth, finder=finder, gas=gas) if watch else None
+                on_frame(draw_path(img, path, steer, gas, text) if student else draw(img, finder, text), seen)
             if done or cut:
                 break
         off = np.abs(off)
