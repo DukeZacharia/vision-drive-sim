@@ -58,6 +58,68 @@ Three problems took most of the work:
 
 The names in the video ("car", "truck") come from YOLOX, a ready-made network that was trained on real photos. On 126 simulator pictures it found all cars closer than 10 m, about 85% between 10 and 30 m and fewer further away. It sometimes mixes up car and truck. It is only used for the labels, the braking uses stereo alone.
 
+## How it fits together
+
+Ten times a second the car looks, decides and acts. The three drivers share the same loop and only differ in how they decide.
+
+```mermaid
+flowchart LR
+    SIM["MetaDrive simulator"] --> FRONT["Front camera"]
+    SIM --> PAIR["Two sharp front cameras"]
+    SIM --> SIDE["Right-side camera"]
+
+    subgraph CV["OpenCV and stereo drivers"]
+        LANE["lane.py<br/>find the lane"] --> STEER["Steer to a point ahead"]
+        DEPTH["stereo.py<br/>distance per pixel"] --> OBST["obstacles.py<br/>what is in the way"]
+        DEPTH -->|"hide the cars"| LANE
+        LANE --> OBST
+        OBST --> SPEED["Safe speed"]
+    end
+
+    subgraph NN["Network driver"]
+        NET["model.py<br/>small neural network"]
+    end
+
+    FRONT --> LANE
+    PAIR --> DEPTH
+    FRONT --> NET
+    SIDE --> NET
+
+    STEER --> CAR["Steering, gas and brake"]
+    SPEED --> CAR
+    NET --> CAR
+    CAR -->|"0.1 s later"| SIM
+```
+
+The OpenCV driver is the same as the stereo driver without `stereo.py` and `obstacles.py`.
+YOLO is not in the drawing because it only labels the video.
+
+How the network is trained:
+
+```mermaid
+flowchart LR
+    T["Teacher drives<br/>150 roads"] --> D["Images and<br/>the teacher's answers"]
+    D --> N["Train the network"]
+    N --> S["The network drives<br/>80 roads"]
+    S --> C["The teacher writes down<br/>what it would have done"]
+    C -->|"three times"| D
+```
+
+## How it grew
+
+| Step | What I tried | What happened |
+|---|---|---|
+| 1 | Find the lane with OpenCV and steer | Good on empty roads, crashed in all 50 drives with traffic |
+| 2 | Train a network to copy a teacher | Handled traffic, but still crashed now and then |
+| 3 | Give the network a side camera | No clear improvement |
+| 4 | Make the teacher more careful | 0 crashes in 60 practice drives |
+| 5 | Give the OpenCV driver a second camera for distance | Accurate to a few centimetres up close, after fixing blank truck sides |
+| 6 | Brake for what is in the way | 3 of 6 practice drives finished, it kept losing the lane in traffic |
+| 7 | Hide the cars from the lane finder, hold on to the yellow line | 27 of 30 practice drives finished |
+| 8 | Final test on 50 new roads | Stereo and network both finished 46 of 50 in traffic |
+
+Steps 1 to 4 were done before the first commit. From step 5 on, the [commits](../../commits) follow along.
+
 ## How the network learned
 
 1. A teacher that knows the exact road and traffic drives 150 roads. The network learns to copy it from the images.
