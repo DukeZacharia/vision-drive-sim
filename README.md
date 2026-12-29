@@ -131,7 +131,7 @@ python src/evaluate.py stereo                        # the results table, about 
 
 For the YOLO labels, put [yolox_s.onnx](https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx) (36 MB) in a folder called `models`. Without it the video has no labels.
 
-The trained network is included as `model.pt`. `learn.sh` does all the recording and training again. It takes several hours, expects the packages in `.venv`, and skips `model.pt` if it is already there.
+The trained network is included as `model.pt`. To train your own, use `src/collect.py` to record drives and `src/train.py` to learn from them.
 
 ## Built with
 
