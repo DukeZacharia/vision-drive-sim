@@ -63,35 +63,20 @@ The names in the video ("car", "truck") come from YOLOX, a ready-made network th
 Ten times a second the car looks, decides and acts. The three drivers share the same loop and only differ in how they decide.
 
 ```mermaid
-flowchart LR
-    SIM["MetaDrive simulator"] --> FRONT["Front camera"]
-    SIM --> PAIR["Two sharp front cameras"]
-    SIM --> SIDE["Right-side camera"]
-
-    subgraph CV["OpenCV and stereo drivers"]
-        LANE["lane.py<br/>find the lane"] --> STEER["Steer to a point ahead"]
-        DEPTH["stereo.py<br/>distance per pixel"] --> OBST["obstacles.py<br/>what is in the way"]
-        DEPTH -->|"hide the cars"| LANE
-        LANE --> OBST
-        OBST --> SPEED["Safe speed"]
-    end
-
-    subgraph NN["Network driver"]
-        NET["model.py<br/>small neural network"]
-    end
-
-    FRONT --> LANE
-    PAIR --> DEPTH
-    FRONT --> NET
-    SIDE --> NET
-
-    STEER --> CAR["Steering, gas and brake"]
-    SPEED --> CAR
-    NET --> CAR
-    CAR -->|"0.1 s later"| SIM
+flowchart TB
+    PAIR["Two front cameras<br/>side by side"] --> DEPTH["stereo.py<br/>how far is everything?"]
+    FRONT["Front camera"] --> LANE["lane.py<br/>where is the lane?"]
+    FRONT --> NET["model.py<br/>neural network"]
+    SIDE["Right-side camera"] --> NET
+    DEPTH -->|"ignore the cars"| LANE
+    DEPTH --> OBST["obstacles.py<br/>what is in the way?"]
+    LANE --> OBST
+    OBST --> GAS["gas and brake"]
+    LANE --> STEER["steering"]
+    NET --> BOTH["steering, gas and brake"]
 ```
 
-The OpenCV driver is the same as the stereo driver without `stereo.py` and `obstacles.py`.
+Left: the stereo driver. Right: the network driver. The OpenCV driver is the same as the stereo driver without `stereo.py` and `obstacles.py`.
 YOLO is not in the drawing because it only labels the video.
 
 How the network is trained:
