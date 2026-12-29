@@ -77,7 +77,24 @@ class LaneFinder:
             pick = np.linspace(0, len(x) - 1, 1500).astype(int)
             x, y, left_only = x[pick], y[pick], left_only[pick]
         w = (y / FAR) ** 2  # far paint covers fewer pixels
+        # there is only one yellow line, so it is our anchor: trust it more than anything white
+        w = np.where(left_only, 3 * w, w)
+        close = left_only & (y < 12)
+        if close.sum() >= 30:
+            shift = float(np.median(x[close] + LANE_WIDTH / 2 - self.centre(y[close])))
+            if abs(shift) > 0.3:
+                self.c0 += shift
 
+        # in a sharp bend one curve can't fit near and far, then only the near part counts
+        before = self.c0, self.c1, self.bend, self.start, self.lost
+        for reach in (FAR, 14.0, 10.0):
+            self.c0, self.c1, self.bend, self.start, self.lost = before
+            use = y < reach
+            self.fit(x[use], y[use], left_only[use], w[use])
+            if close.sum() < 30 or np.median(np.abs(x[close] + LANE_WIDTH / 2 - self.centre(y[close]))) < 0.25:
+                break
+
+    def fit(self, x, y, left_only, w):
         # try every bend and pick the one that puts the lane edges on paint
         best = (-1.0, self.bend, self.start)
         for start in self.STARTS:
@@ -97,7 +114,7 @@ class LaneFinder:
             curve = np.maximum(0, y - start) ** 2 / 2
             off = x - c[0] - c[1] * y - c[2] * curve
             side = np.where((off > 0) & ~left_only, 1, -1) * LANE_WIDTH / 2
-            near = np.abs(off - side) < reach
+            near = np.abs(off - side) < np.where(left_only, 2.0, reach)
             self.seen = int(near.sum())
             if self.seen < 40:
                 self.lost += 1
