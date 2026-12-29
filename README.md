@@ -2,31 +2,61 @@
 
 A simulated car that drives itself using only cameras.
 
-![The car driving in traffic](media/drive.gif)
+![The car lets a truck in](media/stereo.gif)
 
-*Left: the car from behind. Right: its front camera. The blue strip is the path it plans for the next 2 seconds.
-[Full video](media/drive.mp4)*
+*The stereo driver in traffic, 1.5 times normal speed. A truck cuts in, the car stops and lets it go first. Top: the car from behind, and its camera
+with the lane, the cars it recognises and their distance. Bottom: the distance picture, and the road from above.
+[Full video](media/stereo.mp4)*
 
-There are two drivers in this repo:
+There are three drivers in this repo:
 
 - **OpenCV driver.** Finds the painted lines, works out the lane in metres and steers with pure pursuit. No learning. It can't see other cars.
-- **Network driver.** A small neural network that goes straight from camera images to steering, gas and brake. It is inspired by the camera-only, end-to-end approach used in some real cars, at a much smaller scale.
+- **Stereo driver.** The same driver with a second front camera. OpenCV works out the distance to everything from the two images, and the car brakes for whatever is in its way. No learning either.
+- **Network driver.** A small neural network that goes straight from camera images to steering, gas and brake. It is inspired by the camera-only, end-to-end approach used in some real cars, at a much smaller scale. [Video](media/drive.mp4)
 
-Neither driver gets the car's true position. That is only used for the score.
+None of them gets the car's true position. That is only used for the score.
 
 ## Results
 
-50 random roads that were kept aside until the end and driven once, with a 40 km/h limit.
+50 random roads that were kept aside until the end, with a 40 km/h limit. Each driver drove each road once empty and once with traffic.
 
 | Driver | Traffic | Finished | Crashed | Out of time | Typical distance from lane centre | Average speed |
 |---|---|---:|---:|---:|---:|---:|
-| Network | none | 50 / 50 | 0 | 0 | 4.6 cm | 37 km/h |
-| Network | yes | 47 / 50 | 0 | 3 | 5.4 cm | 20 km/h |
-| OpenCV | none | 49 / 50 | 1 | 0 | 15.1 cm | 34 km/h |
-| OpenCV | yes | 0 / 50 | 50 | 0 | 17.3 cm | 28 km/h |
+| OpenCV | none | 50 / 50 | 0 | 0 | 14.9 cm | 34 km/h |
+| OpenCV | yes | 1 / 50 | 49 | 0 | 13.4 cm | 30 km/h |
+| Stereo | none | 50 / 50 | 0 | 0 | 14.8 cm | 34 km/h |
+| Stereo | yes | 46 / 50 | 2 | 2 | 9.7 cm | 20 km/h |
+| Network | none | 50 / 50 | 0 | 0 | 5.0 cm | 37 km/h |
+| Network | yes | 46 / 50 | 1 | 3 | 6.2 cm | 20 km/h |
 
-The fair comparison is the empty road, because the OpenCV driver has no way to see cars.
-The network never put a wheel over the line in these 100 drives. Every drive is in [results/test.csv](results/test.csv).
+Seeing distance is what makes the difference in traffic: 49 crashes without it, 2 with it.
+The stereo driver and the network do about equally well there. The network drives smoother and never put a wheel over the line. The stereo driver did for a moment in 13 of its 100 drives.
+
+Every drive is in [results/stereo.csv](results/stereo.csv). An earlier test on 50 other roads, before the stereo driver existed, is in [results/test.csv](results/test.csv). The network had no crashes there.
+
+## How the stereo driver sees
+
+A near car moves a lot between the two images, a far one hardly moves. That shift gives the distance: `Z = f * b / d`.
+
+I checked it against the true distance on 30 practice roads, for cars that are fully visible:
+
+| Distance | Typical error | 95% within |
+|---|---:|---:|
+| under 10 m | 0.02 m | 0.11 m |
+| 10-20 m | 0.06 m | 0.19 m |
+| 20-30 m | 0.15 m | 0.42 m |
+| 30-40 m | 0.30 m | 0.71 m |
+| 40-60 m | 0.55 m | 1.28 m |
+
+A real car would not get this. In the simulator both cameras are perfectly lined up, with no dirt, blur or glare.
+
+Three problems took most of the work:
+
+- **White trucks.** The side of a white truck is blank, so there is nothing to compare and the distance was a guess. Now blank areas count as unknown, and the wheels and edges are used instead.
+- **White cars looked like lane paint.** The car followed them into the wrong lane. Stereo knows what stands up from the road, so the lane finder skips those pixels.
+- **Shadows and hidden lines.** With the white dashes covered, the lane slid sideways. The yellow line is always on the left, so it is now the anchor.
+
+The names in the video ("car", "truck") come from YOLOX, a ready-made network that was trained on real photos. On 126 simulator pictures it found all cars closer than 10 m, about 85% between 10 and 30 m and fewer further away. It sometimes mixes up car and truck. It is only used for the labels, the braking uses stereo alone.
 
 ## How the network learned
 
@@ -53,8 +83,9 @@ The new teacher hangs back, and the network learned that too.
 
 - Simulation only. Nothing here has been near a real car.
 - It stays in one lane. No overtaking, junctions, traffic lights or pedestrians.
-- It is slow in traffic, about half the limit. Three drives ran out of time, and one of those only got 149 m.
-- No crashes in 50 traffic drives doesn't mean it can't crash. The real rate could still be up to about 6%.
+- It is slow in traffic, about half the limit, and a few drives ran out of time.
+- The front cameras can't see next to the car. I replayed both stereo crashes. Every time it crashed again, a car beside us had moved into our lane.
+- One or two crashes in 50 drives is a small sample, so the difference between stereo and the network means nothing.
 - The simulator does not repeat a drive exactly, above all with traffic, so your numbers will differ a little.
 
 ## Run it
@@ -64,10 +95,14 @@ Python 3.12. The videos also need ffmpeg. I only ran this on a Mac (M1 Pro).
 ```
 pip install -r requirements.txt
 mkdir -p out
+python src/make_video.py SCS 4000 40 stereo 0.2      # stereo, with traffic
 python src/make_video.py SCS 3000 40 model.pt 0.2    # network, with traffic
 python src/make_video.py SCS 3000 40                 # OpenCV, empty road
-python src/evaluate.py test                          # the results table, about 35 minutes
+python src/check_depth.py                            # the distance table, about 15 minutes
+python src/evaluate.py stereo                        # the results table, about 2 hours
 ```
+
+For the YOLO labels, put [yolox_s.onnx](https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_s.onnx) (36 MB) in a folder called `models`. Without it the video has no labels.
 
 The trained network is included as `model.pt`. `learn.sh` does all the recording and training again. It takes several hours, expects the packages in `.venv`, and skips `model.pt` if it is already there.
 
@@ -77,12 +112,16 @@ The trained network is included as `model.pt`. `learn.sh` does all the recording
 src/
   lane.py         finds the lane with OpenCV
   drive.py        the car, its cameras, steering and scoring
-  draw.py         draws the lane, the planned path and the pedals
+  stereo.py       distance from two cameras
+  obstacles.py    finds what is in the way and picks a safe speed
+  detect.py       names the cars with YOLOX
+  draw.py         draws the lane, the boxes, the planned path and the view from above
   model.py        the network
   teacher.py      the driver the network learns from, only used for training
   collect.py      records drives for training
   train.py        trains the network
   evaluate.py     the results table
+  check_depth.py  how exact the stereo distance is
   make_video.py   records a video
 learn.sh          the full recording and training, start to finish
 model.pt          the trained network
@@ -92,4 +131,4 @@ media/            GIF and video
 
 ## Built with
 
-[MetaDrive](https://github.com/metadriverse/metadrive) (simulator, Apache 2.0), [OpenCV](https://opencv.org) and [PyTorch](https://pytorch.org).
+[MetaDrive](https://github.com/metadriverse/metadrive) (simulator, Apache 2.0), [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) (Apache 2.0), [OpenCV](https://opencv.org) and [PyTorch](https://pytorch.org).
