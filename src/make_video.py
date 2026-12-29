@@ -6,13 +6,14 @@ python src/make_video.py SCS 5 40 stereo 0.2        OpenCV with two cameras, wit
 """
 import subprocess
 import sys
+from pathlib import Path
 
 import cv2
 import numpy as np
 from metadrive.component.sensors.rgb_camera import RGBCamera
 
 import drive
-from detect import Detector, distances
+from detect import MODEL, Detector, distances
 from draw import draw_above, draw_boxes
 from obstacles import height, standing
 from stereo import colour
@@ -22,7 +23,7 @@ driver = sys.argv[4] if len(sys.argv) > 4 else "opencv"
 traffic = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0
 W, H = drive.W, drive.H
 envs, frames = [], []
-detector = Detector() if driver == "stereo" else None
+detector = Detector() if driver == "stereo" and Path(MODEL).exists() else None    # no labels without the YOLO model
 make = drive.make_env
 
 
@@ -48,7 +49,7 @@ def record(camera_view, seen):
     if seen:
         depth = seen["depth"]
         plain = np.asarray(env.engine.get_sensor("rgb_camera").perceive(False))[..., :3]
-        boxes = detector.find(plain)
+        boxes = detector.find(plain) if detector else []
         draw_boxes(top[:, W:], boxes, distances(boxes, depth, height(depth)))
         if seen["gas"] < -0.05:
             cv2.putText(top, "BRAKING", (2 * W - 90, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (80, 80, 255), 2, cv2.LINE_AA)
