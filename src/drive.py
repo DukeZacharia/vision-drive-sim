@@ -5,8 +5,10 @@ import numpy as np
 from metadrive.component.sensors.rgb_camera import RGBCamera
 from metadrive.envs import MetaDriveEnv
 
+import stereo
 from draw import CAR_WIDTH, draw, draw_path
 from lane import H, LANE_WIDTH, W, LaneFinder
+from obstacles import Watch, covered
 
 WHEELBASE = 2.47
 REAR_AXLE = 2.2      # metres from the camera back to the rear axle
@@ -53,13 +55,16 @@ def safe_speed(finder, kmh):
 def run(road, seed, kmh=30, on_frame=None, driver="opencv", traffic=0.0):
     """Drive one road. The true position is only used for the score.
 
-    driver: "opencv", or the path of a trained network
+    driver: "opencv", "stereo" (OpenCV that also sees cars), or the path of a trained network
     """
-    student = None
-    if driver != "opencv":
+    student = watch = None
+    if driver not in ("opencv", "stereo"):
         from model import Student
         student = Student(driver)
     env = make_env(road, seed, traffic)
+    if driver == "stereo":
+        watch = Watch()
+        stereo.add_cameras(env)
     try:
         obs, _ = env.reset()
         finder, off, lost, metres = LaneFinder(), [], 0, 0.0
@@ -74,9 +79,16 @@ def run(road, seed, kmh=30, on_frame=None, driver="opencv", traffic=0.0):
             else:
                 # speed and steering are the car's own, like a real speedometer and steering sensor
                 turned = speed * 0.1 * np.tan(steer * MAX_STEER) / WHEELBASE
-                finder.update(img, speed * 0.1, turned)
+                depth = stereo.measure(*stereo.look(env)) if watch else None
+                finder.update(img, speed * 0.1, turned, covered(depth) if watch else None)
                 lost += finder.lost > 0
-                gas = float(np.clip((safe_speed(finder, kmh) - car.speed_km_h) * 0.08, -0.6, 0.5))
+                want = safe_speed(finder, kmh)
+                gas = float(np.clip((want - car.speed_km_h) * 0.08, -0.6, 0.5))
+                if watch:
+                    watch.update(depth, finder)
+                    safe = 3.6 * watch.safe_speed(speed)
+                    if safe < want:    # brake harder for cars than for bends
+                        gas = float(np.clip((safe - car.speed_km_h) * 0.11, -1, 0.5))
                 steer = steer_to(finder, speed)
             obs, _, done, cut, info = env.step([steer, gas])
 

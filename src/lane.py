@@ -63,9 +63,11 @@ class LaneFinder:
         self.c0, self.c1 = float(self.centre(metres)), self.c1 + self.bend * inside + turned
         self.start = max(0.0, self.start - metres)
 
-    def update(self, img, metres=0.0, turned=0.0):
+    def update(self, img, metres=0.0, turned=0.0, hidden=None):
         self.move(metres, turned)
         mask, yellow = paint_mask(img)
+        if hidden is not None:
+            mask &= ~hidden
         v, u = np.nonzero(mask)
         left_only = yellow[v, u]  # yellow separates the directions, so it is always on our left
         x, y = to_road(u, v)
