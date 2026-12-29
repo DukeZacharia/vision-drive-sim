@@ -6,10 +6,10 @@ python src/check_depth.py
 """
 from multiprocessing import get_context
 
+import cv2
 import numpy as np
 import pandas as pd
 from metadrive.component.sensors.depth_camera import DepthCamera
-from metadrive.component.sensors.rgb_camera import RGBCamera
 from metadrive.component.vehicle.base_vehicle import BaseVehicle
 
 import drive
@@ -51,33 +51,38 @@ def car_pixels(env, z):
 def one(job):
     road, seed = job
     env = drive.make_env(road, seed, 0.2)
-    env.config["sensors"]["right"] = (RGBCamera, W, H)
+    stereo.add_cameras(env)
     env.config["sensors"]["depth"] = (DepthCamera, W, H)
     rows = []
     try:
         obs, _ = env.reset()
         student, car = Student("model.pt"), env.agent
         for step in range(1500):
-            left = np.asarray(obs["image"])[..., -1]
+            img = np.asarray(obs["image"])[..., -1]
             if step % 10 == 0:
-                z, m = true_depth(env), stereo.measure(left, stereo.second_image(env))
+                z, m = true_depth(env), stereo.measure(*stereo.look(env))
                 ids = car_pixels(env, z)
                 base = dict(seed=seed, step=step)
+                road_only = (ids == 0) & np.isfinite(m)
                 for lo, hi in zip(BANDS, BANDS[1:]):
-                    part = (ids == 0) & (z >= lo) & (z < hi)
-                    ok = part & np.isfinite(m)
+                    ok = road_only & (z >= lo) & (z < hi)
                     if ok.sum() > 200:
-                        rows.append(dict(base, what="road and rest", true_m=np.median(z[ok]), error_m=np.median(np.abs(m - z)[ok]), found=ok.sum() / part.sum()))
+                        rows.append(dict(base, what="road and rest", true_m=np.median(z[ok]), error_m=np.median(np.abs(m - z)[ok])))
                 for k in range(1, ids.max() + 1):
                     part = ids == k
-                    if part.sum() < 60:    # too small to be worth measuring
+                    t = np.median(z[part]) if part.sum() >= 60 else 99    # smaller ones are not worth measuring
+                    if t > BANDS[-1]:
                         continue
+                    # partly hidden: something nearer touches its outline
+                    ring = (cv2.dilate(part.astype(np.uint8), np.ones((9, 9))) > 0) & ~part
+                    hidden = ((ids[ring] > 0) & (z[ring] < t - 2)).mean() > 0.1
+                    row = dict(base, what="car, partly hidden" if hidden else "car", true_m=t)
                     ok = part & np.isfinite(m)
-                    t = np.median(z[part])
-                    if t < BANDS[-1]:
-                        rows.append(dict(base, what="cars", true_m=t, found=ok.sum() / part.sum(),
-                                         error_m=abs(np.median(m[ok]) - np.median(z[ok])) if ok.sum() > 20 else np.nan))
-            steer, gas, _ = student.act(left, drive.look_right(env), car.speed_km_h, 40)
+                    if ok.sum() > 20:
+                        # above 0: we think it is further away than it is
+                        row.update(error_m=np.median(m[ok]) - np.median(z[ok]), nearest_m=np.percentile(m[ok], 20) - np.percentile(z[part], 20))
+                    rows.append(row)
+            steer, gas, _ = student.act(img, drive.look_right(env), car.speed_km_h, 40)
             obs, _, done, cut, _ = env.step([steer, gas])
             if done or cut:
                 break
@@ -92,6 +97,8 @@ if __name__ == "__main__":
     df = pd.DataFrame(sum(got, []))
     df.round(3).to_csv("results/depth.csv", index=False)
     df["distance"] = pd.cut(df.true_m, BANDS)
+    df["off"] = df.error_m.abs()
     print(df.groupby(["what", "distance"], observed=True).agg(
-        seen=("true_m", "size"), typical_error_m=("error_m", "median"), worst_5pct_m=("error_m", lambda e: e.quantile(0.95)),
-        missed=("error_m", lambda e: e.isna().sum()), found_pct=("found", lambda f: 100 * f.mean())).round(2).to_string())
+        seen=("true_m", "size"), typical_m=("off", "median"), within_95pct_m=("off", lambda e: e.quantile(0.95)),
+        too_near=("error_m", lambda e: (e < -1).sum()), too_far=("error_m", lambda e: (e > 1).sum()),
+        nearest_too_far=("nearest_m", lambda e: (e > 1).sum()), nothing=("error_m", lambda e: e.isna().sum())).round(2).to_string())
