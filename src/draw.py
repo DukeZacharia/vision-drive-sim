@@ -45,3 +45,41 @@ def draw_path(img, path, steer, gas, text):
         cv2.rectangle(out, (min(135, end), top + 5), (max(135, end), top + 15), colour, -1)
         cv2.line(out, (135, top + 2), (135, top + 18), (255, 255, 255), 1)
     return out
+
+
+def draw_boxes(img, boxes, metres):
+    """What YOLO sees, with the stereo distance."""
+    for (kind, _, x, y, w, h), z in zip(boxes, metres):
+        near = z is not None and z < 15
+        colour = (60, 60, 235) if near else (235, 170, 40)
+        x, y, w, h = map(int, (x, y, w, h))
+        text = kind if z is None else f"{kind} {z:.0f} m"
+        cv2.rectangle(img, (x, y), (x + w, y + h), colour, 2)
+        wide = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.42, 1)[0][0]
+        x = min(x, W - wide - 6)
+        cv2.rectangle(img, (x, y - 15), (x + wide + 6, y), colour, -1)
+        cv2.putText(img, text, (x + 3, y - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (255, 255, 255), 1, cv2.LINE_AA)
+    return img
+
+
+def draw_above(points, finder, size, far=45):
+    """The road from above: the lane and everything that stands up from it."""
+    w, h = size
+    out = np.full((h, w, 3), 35, np.uint8)
+    scale = (h - 60) / far
+    def spot(x, y):
+        return np.stack([w / 2 + np.asarray(x) * scale, h - 45 - np.asarray(y) * scale], -1).astype(np.int32)
+    for m in range(10, far, 10):
+        cv2.line(out, tuple(spot(-30, m)), tuple(spot(30, m)), (60, 60, 60), 1)
+        cv2.putText(out, f"{m} m", (8, int(spot(0, m)[1]) - 3), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (130, 130, 130), 1, cv2.LINE_AA)
+    y = np.linspace(0, FAR, 25)
+    for s in (-1, 1):
+        cv2.polylines(out, [spot(finder.centre(y) + s * LANE_WIDTH / 2, y)], False, (60, 230, 60), 2, cv2.LINE_AA)
+    x, y = points
+    near = np.abs(x - finder.centre(y)) < 1.35
+    for which, colour in ((~near, (235, 170, 40)), (near, (60, 60, 235))):
+        for q in spot(x[which], y[which])[::3]:
+            cv2.circle(out, tuple(q.tolist()), 1, colour, -1)
+    a, b = spot(-CAR_WIDTH / 2, 1.5), spot(CAR_WIDTH / 2, -3)
+    cv2.rectangle(out, tuple(a.tolist()), tuple(b.tolist()), (40, 40, 200), -1)
+    return out
