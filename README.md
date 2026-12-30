@@ -27,7 +27,7 @@ None of them gets the car's true position. That is only used for the score.
 | Stereo | none | 50 / 50 | 0 | 0 | 14.8 cm | 34 km/h |
 | Stereo | yes | 46 / 50 | 2 | 2 | 9.7 cm | 20 km/h |
 | Network | none | 50 / 50 | 0 | 0 | 5.0 cm | 37 km/h |
-| Network | yes | 46 / 50 | 1 | 3 | 6.2 cm | 20 km/h |
+| Network | yes | 46 / 50 | 1 | 3 | 6.2 cm | 19 km/h |
 
 Seeing distance is what makes the difference in traffic: 49 crashes without it, 2 with it.
 The stereo driver and the network do about equally well there. The network drives smoother and never put a wheel over the line. The stereo driver did for a moment in 13 of its 100 drives.
